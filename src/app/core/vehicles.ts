@@ -14,7 +14,7 @@ export const AGE_INDEX: Record<AgeKey, 0 | 1 | 2 | 3> = {
   u3: 3,
 };
 
-export type Energie = "ESS" | "DSL" | "HYB" | "ELC";
+export type Energie = "ESS" | "DSL" | "HYB" | "ELC"| "GAZ";
 type Origine = "EU" | "AP";
 type Devise = "EUR" | "USD";
 type Fob = [number | null, number | null, number | null, number | null];
@@ -57,6 +57,7 @@ const ENERGIE_LABEL: Record<Energie, string> = {
   DSL: "Diesel",
   HYB: "Hybride",
   ELC: "Électrique",
+  GAZ: "GAZ "
 };
 
 
