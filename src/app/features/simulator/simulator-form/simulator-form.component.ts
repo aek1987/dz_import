@@ -24,9 +24,10 @@ export class SimulatorFormComponent {
     { value: 'neuf', label: 'Neuf' },
   ];
   readonly currencies: readonly SegmentOption<Currency>[] = CURRENCIES.map((c) => ({ value: c, label: c }));
-
+  
   onLine(e: Event) {
-    const i = (e.target as HTMLSelectElement).selectedIndex;
-    this.store.selectLine(this.store.tariff[i]);
+    const code = (e.target as HTMLSelectElement).value;
+    const l = this.store.tariff.find((t) => t.code === code);
+    if (l) this.store.selectLine(l);
   }
 }

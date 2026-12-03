@@ -1,3 +1,5 @@
+import { Tranche } from "./vehicles";
+
 export type VehicleType = 'occ' | 'neuf';
 export type Currency = 'EUR' | 'USD' ;
 
@@ -6,6 +8,8 @@ export interface TariffLine {
   label: string;
   /** Droit de douane en % */
   dd: number;
+  /** Tranches des versions (voir vehicles.ts) couvertes par cette ligne */
+  tranches: readonly Tranche[];
 }
 
 export interface SimulationInput {
