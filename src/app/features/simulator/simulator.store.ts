@@ -35,6 +35,8 @@ export class SimulatorStore {
   readonly modeles = computed(() => modelesOf(this.form().marque));
   readonly versions = computed(() => versionsOf(this.form().marque, this.form().modele));
   
+  
+  readonly lineLocked = computed(() => this.version() !== null);
   /** true si la version choisie n'a pas de prix pour l'âge sélectionné */
   readonly refUnavailable = computed(() => {
     const v = this.version();

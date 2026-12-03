@@ -15,9 +15,7 @@ export interface TariffLine {
 export interface SimulationInput {
   /** Identification du véhicule (n'influence pas le calcul) */
   marque: string;
-  modele: string;
-  
-  
+  modele: string;    
   fob: number;
   fret: number;
   /** Assurance en % du FOB */

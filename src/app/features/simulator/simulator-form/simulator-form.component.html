@@ -71,11 +71,14 @@
     }
 
     <label for="sp">Motorisation et cylindrée</label>
-    <select id="sp" (change)="onLine($event)">
+    <select
+      id="sp"
+      [value]="store.line().code"
+      [disabled]="store.lineLocked()"
+      (change)="onLine($event)"
+    >
       @for (s of store.tariff; track s.code) {
-        <option [value]="s.code" [selected]="s.code === store.line().code">
-          {{ s.label }} (SH {{ s.code }})
-        </option>
+        <option [value]="s.code">{{ s.label }} (SH {{ s.code }})</option>
       }
     </select>
 
@@ -84,12 +87,7 @@
 
   <fieldset class="card">
     <legend>2. Prix et transport</legend>
-    <p>
-      TEST marque={{ f.marque }} | modele={{ f.modele }} | nb versions={{
-        store.versions().length
-      }}
-      | version={{ store.version()?.n }} | FOB={{ f.fob }}
-    </p>
+
     <app-segmented
       label="Devise"
       [options]="currencies"
